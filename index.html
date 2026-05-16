@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOVARY — Рекламное агентство</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #000;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(to bottom, #000, #111827);
+    }
+
+    .logo {
+      width: 110px;
+      height: 110px;
+      border-radius: 30px;
+      background: rgba(59,130,246,0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 48px;
+      font-weight: bold;
+      color: #3b82f6;
+      margin-bottom: 25px;
+      box-shadow: 0 0 40px rgba(59,130,246,0.3);
+    }
+
+    h1 {
+      font-size: 72px;
+      margin-bottom: 20px;
+      letter-spacing: 4px;
+    }
+
+    .subtitle {
+      max-width: 700px;
+      color: #9ca3af;
+      font-size: 22px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      padding: 18px 35px;
+      border-radius: 18px;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.3s;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+      box-shadow: 0 0 25px rgba(59,130,246,0.5);
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 100px 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 48px;
+      margin-bottom: 60px;
+    }
+
+    /* REVIEWS */
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: -40px;
+      margin-bottom: 60px;
+    }
+
+    .review-card {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 20px;
+      padding: 25px;
+    }
+
+    .review-card p {
+      color: #d1d5db;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .review-card span {
+      color: #3b82f6;
+      font-weight: bold;
+    }
+
+    /* FORM */
+    .form {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 25px;
+      padding: 40px;
+    }
+
+    .form input {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 12px;
+      border: 1px solid #374151;
+      background: #0a0a0a;
+      color: white;
+      font-size: 16px;
+    }
+
+    footer {
+      border-top: 1px solid #111827;
+      text-align: center;
+      padding: 40px 20px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">N</div>
+
+  <h1>NOVARY</h1>
+
+  <p class="subtitle">
+    Рекламное агентство нового поколения.
+    Продвигаем бизнес через TikTok, Telegram, Reels и digital-стратегии.
+  </p>
+
+  <a href="#form" class="btn btn-primary">Оставить заявку</a>
+</header>
+
+<section>
+  <div class="container">
+
+    <h2 class="section-title">Отзывы клиентов</h2>
+
+    <div class="reviews">
+      <div class="review-card">
+        <p>“После запуска рекламы получили первые заявки уже через 3 дня.”</p>
+        <span>— Андрей, eCommerce</span>
+      </div>
+
+      <div class="review-card">
+        <p>“TikTok-контент реально начал приносить клиентов бесплатно.”</p>
+        <span>— Мария, beauty-бизнес</span>
+      </div>
+
+      <div class="review-card">
+        <p>“Telegram-воронка увеличила продажи почти в 2 раза.”</p>
+        <span>— Дмитрий, онлайн-школа</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="form">
+  <div class="container">
+
+    <h2 class="section-title">Анкета заявки</h2>
+
+    <div class="form">
+      <form id="leadForm">
+        <input type="text" name="name" placeholder="ФИО" required>
+        <input type="text" name="company" placeholder="Название компании" required>
+        <input type="text" name="inn" placeholder="ИНН компании" required>
+        <input type="tel" name="phone" placeholder="Телефон" required>
+        <input type="email" name="email" placeholder="Email" required>
+
+        <button type="submit" class="btn btn-primary">
+          Отправить заявку
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 NOVARY — Рекламное агентство
+</footer>
+
+<script>
+  const form = document.getElementById("leadForm");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const data = {
+      name: form.name.value,
+      company: form.company.value,
+      inn: form.inn.value,
+      phone: form.phone.value,
+      email: form.email.value
+    };
+
+    console.log("Новая заявка:", data);
+
+    alert("Заявка успешно отправлена! Мы свяжемся с вами.");
+
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
